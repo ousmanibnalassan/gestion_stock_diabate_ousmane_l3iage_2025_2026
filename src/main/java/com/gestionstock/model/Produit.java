@@ -103,6 +103,14 @@ public class Produit {
         this.prix = prix;
     }
 
+    public double getPrixPromo() {
+        return prixPromo;
+    }
+
+    public void setPrixPromo(double prixPromo) {
+        this.prixPromo = prixPromo;
+    }
+
     public Categorie getCategorie() {
         return categorie;
     }

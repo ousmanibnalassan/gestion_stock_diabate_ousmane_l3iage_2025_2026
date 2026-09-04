@@ -9,13 +9,19 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
@@ -94,8 +100,8 @@ public class ProduitController {
         String rechercheMinuscule = recherche.trim().toLowerCase();
 
         ObservableList<Produit> resultats = listeProduits.filtered(produit ->
-                (produit.getNom() != null && produit.getNom().toLowerCase().contains(rechercheMinuscule))
-                        //|| (produit.getCategorie() != null && produit.getCategorie_nom().toLowerCase().contains(rechercheMinuscule))
+                        (produit.getNom() != null && produit.getNom().toLowerCase().contains(rechercheMinuscule))
+                //|| (produit.getCategorie() != null && produit.getCategorie_nom().toLowerCase().contains(rechercheMinuscule))
         );
 
         tableProduits.setItems(resultats);
@@ -124,6 +130,32 @@ public class ProduitController {
         if (reponse.isPresent() && reponse.get() == ButtonType.OK) {
             produitService.deleteProduit(produitSelectionne.getId());
             chargerDonnees();
+        }
+    }
+
+    @FXML
+    private void ouvrirFormulaireAjout() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/gestionstock/AddProduitDialog.fxml"));
+            Parent racine = loader.load();
+
+            Stage fenetreDialogue = new Stage();
+            fenetreDialogue.setTitle("Nouveau Produit");
+            fenetreDialogue.initModality(Modality.APPLICATION_MODAL); // bloque la fenêtre principale tant que ce dialogue est ouvert
+            fenetreDialogue.setScene(new Scene(racine));
+            fenetreDialogue.showAndWait(); // attend que la fenêtre se ferme avant de continuer
+
+            AddProduitDialogController controller = loader.getController();
+            if (controller.isProduitEnregistre()) {
+                chargerDonnees(); // rafraîchit la liste seulement si un produit a bien été ajouté
+            }
+
+        } catch (IOException e) {
+            Alert alerteErreur = new Alert(Alert.AlertType.ERROR);
+            alerteErreur.setTitle("Erreur");
+            alerteErreur.setHeaderText(null);
+            alerteErreur.setContentText("Impossible d'ouvrir le formulaire d'ajout.");
+            alerteErreur.showAndWait();
         }
     }
 }
