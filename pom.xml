@@ -28,8 +28,8 @@
 
         <!-- JavaFx -->
         <dependency>
-        <groupId>org.openjfx</groupId>
-        <artifactId>javafx-fxml</artifactId>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
             <version>${javafx.version}</version>
         </dependency>
 
@@ -54,6 +54,13 @@
             <artifactId>postgresql</artifactId>
             <version>42.7.11</version>
             <scope>runtime</scope>
+        </dependency>
+
+        <!-- BCrypt : hachage sécurisé des mots de passe -->
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
         </dependency>
 
     </dependencies>
