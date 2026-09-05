@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestionstock.controller.FournisseurController">
+    <children>
+        <HBox spacing="10.0">
+            <children>
+                <Button onAction="#ouvrirFormulaireAjout" styleClass="btn-primaire" text="+ Nouveau Fournisseur" />
+                <Button fx:id="boutonModifier" onAction="#ouvrirFormulaireModification" text="Modifier" />
+                <Button fx:id="boutonSupprimer" onAction="#supprimerFournisseur" text="Supprimer" />
+            </children>
+        </HBox>
+        <TableView fx:id="tableFournisseurs" prefWidth="640.0">
+            <columns>
+                <TableColumn fx:id="colonneNom" prefWidth="160.0" text="Nom" />
+                <TableColumn fx:id="colonneEmail" prefWidth="180.0" text="Email" />
+                <TableColumn fx:id="colonneTel" prefWidth="120.0" text="Téléphone" />
+                <TableColumn fx:id="colonneNbProduits" prefWidth="150.0" text="Nb. produits fournis" />
+            </columns>
+        </TableView>
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>

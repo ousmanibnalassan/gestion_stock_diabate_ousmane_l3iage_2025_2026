@@ -73,4 +73,14 @@ public class CategorieServiceImpl implements CategorieService {
             em.close();
         }
     }
+
+    @Override
+    public long countProduitsByCategorie(int categorieId) {
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            return em.createQuery(
+                    "SELECT COUNT(p) FROM Produit p WHERE p.categorie.id = :catId",
+                    Long.class
+            ).setParameter("catId", categorieId).getSingleResult();
+        }
+    }
 }

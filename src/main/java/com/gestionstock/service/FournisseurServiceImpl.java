@@ -73,4 +73,14 @@ public class FournisseurServiceImpl implements FournisseurService {
             em.close();
         }
     }
+
+    @Override
+    public long countProduitsByFournisseur(int fournisseurId) {
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            return em.createQuery(
+                    "SELECT COUNT(p) FROM Produit p WHERE p.fournisseur.id = :fourId",
+                    Long.class
+            ).setParameter("fourId", fournisseurId).getSingleResult();
+        }
+    }
 }

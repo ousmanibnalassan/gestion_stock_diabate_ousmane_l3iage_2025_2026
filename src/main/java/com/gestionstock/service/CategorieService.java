@@ -11,4 +11,5 @@ public interface CategorieService {
     void addCategorie(Categorie c);
     void updateCategorie(Categorie c);
     void deleteCategorie(int id);
+    long countProduitsByCategorie(int categorieId);
 }

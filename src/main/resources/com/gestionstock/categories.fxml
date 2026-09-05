@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestionstock.controller.CategorieController">
+    <children>
+        <HBox spacing="10.0">
+            <children>
+                <Button onAction="#ouvrirFormulaireAjout" styleClass="btn-primaire" text="+ Nouvelle Categorie" />
+                <Button fx:id="boutonModifier" onAction="#ouvrirFormulaireModification" text="Modifier" />
+                <Button fx:id="boutonSupprimer" onAction="#supprimerCategorie" text="Supprimer" />
+            </children>
+        </HBox>
+        <TableView fx:id="tableCategories" prefWidth="640.0">
+            <columns>
+                <TableColumn fx:id="colonneNom" prefWidth="180.0" text="Nom" />
+                <TableColumn fx:id="colonneDescription" prefWidth="280.0" text="Description" />
+                <TableColumn fx:id="colonneNbProduits" prefWidth="150.0" text="Nb. produits rattachés" />
+            </columns>
+        </TableView>
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>

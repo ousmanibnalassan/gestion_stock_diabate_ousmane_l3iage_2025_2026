@@ -11,4 +11,5 @@ public interface FournisseurService {
     void addFournisseur(Fournisseur f);
     void updateFournisseur(Fournisseur f);
     void deleteFournisseur(int id);
+    long countProduitsByFournisseur(int fournisseurId);
 }
