@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestionstock.controller.DashboardController">
+    <children>
+        <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Tableau de bord" />
+
+        <HBox spacing="15.0">
+            <children>
+                <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label fx:id="labelTotalProduits" style="-fx-font-size: 26px; -fx-font-weight: bold;" text="0" />
+                        <Label text="Produits au total" />
+                    </children>
+                </VBox>
+                <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label fx:id="labelStockBas" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #d9534f;" text="0" />
+                        <Label text="Produits en stock bas" />
+                    </children>
+                </VBox>
+                <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label fx:id="labelValeurStock" style="-fx-font-size: 26px; -fx-font-weight: bold;" text="0" />
+                        <Label text="Valeur totale du stock" />
+                    </children>
+                </VBox>
+                <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label fx:id="labelMouvementsJour" style="-fx-font-size: 26px; -fx-font-weight: bold;" text="0" />
+                        <Label text="Mouvements du jour" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Alertes stock bas" />
+        <ListView fx:id="listeAlertesStockBas" prefHeight="200.0" />
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>

@@ -10,4 +10,5 @@ public interface MouvementService {
     List<Mouvement> findByProduit(int produitId);
     List<Mouvement> findByPeriode(LocalDateTime debut, LocalDateTime fin);
     void addMouvement(Mouvement mouvement);
+    long countMouvementsDuJour();
 }

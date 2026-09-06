@@ -57,7 +57,7 @@ public class ProduitServiceImpl implements ProduitService {
             em.persist(p);
             em.getTransaction().commit();
         } catch (Exception e){
-            em.getTransaction().rollback(); // pour enlever ce qu'on avait insérer sur la base données
+            em.getTransaction().rollback();
             throw new RuntimeException("Erreur lors de la sauvegarde du produit");
         } finally {
             em.close();
@@ -72,7 +72,7 @@ public class ProduitServiceImpl implements ProduitService {
             em.merge(p);
             em.getTransaction().commit();
         } catch (Exception e){
-            em.getTransaction().rollback(); // pour enlever ce qu'on avait insérer sur la base données
+            em.getTransaction().rollback();
             throw new RuntimeException("Erreur lors de la modification du produit");
         } finally {
             em.close();
@@ -84,7 +84,7 @@ public class ProduitServiceImpl implements ProduitService {
         EntityManager em = JPAUtil.getEntityManager();
         try {
             em.getTransaction().begin();
-            Produit produit = em.find(Produit.class, id); // même EntityManager du début à la fin
+            Produit produit = em.find(Produit.class, id);
             if (produit != null) {
                 em.remove(produit);
             }
@@ -105,6 +105,34 @@ public class ProduitServiceImpl implements ProduitService {
                             "ORDER BY p.quantiteStock",
                     Produit.class
             ).getResultList();
+        }
+    }
+
+    @Override
+    public long countTotalProduits() {
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            return em.createQuery("SELECT COUNT(p) FROM Produit p", Long.class).getSingleResult();
+        }
+    }
+
+    @Override
+    public long countProduitsStockBas() {
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            return em.createQuery(
+                    "SELECT COUNT(p) FROM Produit p WHERE p.quantiteStock <= p.quantiteMin",
+                    Long.class
+            ).getSingleResult();
+        }
+    }
+
+    @Override
+    public double calculerValeurTotaleStock() {
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            Double resultat = em.createQuery(
+                    "SELECT SUM(p.quantiteStock * p.prix) FROM Produit p",
+                    Double.class
+            ).getSingleResult();
+            return resultat != null ? resultat : 0.0;
         }
     }
 }

@@ -89,4 +89,17 @@ public class MouvementServiceImpl implements MouvementService {
             em.close();
         }
     }
+
+    @Override
+    public long countMouvementsDuJour() {
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            LocalDateTime debutJournee = LocalDateTime.now().toLocalDate().atStartOfDay();
+            LocalDateTime finJournee = debutJournee.plusDays(1);
+
+            return em.createQuery(
+                    "SELECT COUNT(m) FROM Mouvement m WHERE m.dateMouvement >= :debut AND m.dateMouvement < :fin",
+                    Long.class
+            ).setParameter("debut", debutJournee).setParameter("fin", finJournee).getSingleResult();
+        }
+    }
 }
