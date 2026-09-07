@@ -83,4 +83,15 @@ public class CategorieServiceImpl implements CategorieService {
             ).setParameter("catId", categorieId).getSingleResult();
         }
     }
+
+    @Override
+    public double calculerValeurStockParCategorie(int categorieId) {
+        try (EntityManager em = JPAUtil.getEntityManager()) {
+            Double resultat = em.createQuery(
+                    "SELECT SUM(p.quantiteStock * p.prix) FROM Produit p WHERE p.categorie.id = :catId",
+                    Double.class
+            ).setParameter("catId", categorieId).getSingleResult();
+            return resultat != null ? resultat : 0.0;
+        }
+    }
 }

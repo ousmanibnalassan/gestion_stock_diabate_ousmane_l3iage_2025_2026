@@ -42,6 +42,11 @@ public class MainController {
         chargerVue("/com/gestionstock/MouvementsView.fxml");
     }
 
+    @FXML
+    private void afficherStatistiques() {
+        chargerVue("/com/gestionstock/StatistiquesView.fxml");
+    }
+
     private void chargerVue(String cheminFxml) {
         try {
             FXMLLoader loader = new FXMLLoader(

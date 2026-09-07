@@ -12,4 +12,5 @@ public interface CategorieService {
     void updateCategorie(Categorie c);
     void deleteCategorie(int id);
     long countProduitsByCategorie(int categorieId);
+    double calculerValeurStockParCategorie(int categorieId);
 }
